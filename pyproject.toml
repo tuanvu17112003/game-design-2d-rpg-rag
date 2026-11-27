@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-design-2d-rpg-rag"
+version = "0.1.0"
+description = "Offline Hybrid RAG + MCP knowledge base synthesized from veteran game designers, level/world design books, combat/balance courses, GDC talks, and 2D Top-Down RPG patterns."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "chromadb>=1.0.0",
+    "onnxruntime>=1.18.0",
+    "requests>=2.31.0",
+    "yt-dlp>=2024.0.0",
+]
+
+[project.scripts]
+game-design-rag = "game_design_rag:main"
+
+[tool.setuptools]
+py-modules = ["game_design_rag", "ingest", "fetch_sources"]
